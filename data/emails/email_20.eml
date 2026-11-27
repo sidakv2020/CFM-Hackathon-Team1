@@ -1,0 +1,23 @@
+Return-Path: <alerts@sbi-kyc-update.cn>
+Received: from sbi-kyc-update.cn (unknown [101.36.120.5])
+	by mx.veridianlabs.com with ESMTP id 3Xa1; Thu, 26 Nov 2026 09:12:05 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=fail smtp.mailfrom=sbi.co.in;
+	dkim=fail header.d=sbi.co.in;
+	dmarc=fail (p=reject) header.from=sbi.co.in
+From: "SBI Alerts" <alerts@sbi.co.in>
+Reply-To: kyc-desk@sbi-kyc-update.cn
+To: priya.sharma@veridianlabs.com
+Subject: KYC pending - your YONO account will be blocked
+Date: Thu, 26 Nov 2026 09:12:01 +0530
+Message-ID: <email20.84503614@sbi.co.in>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Account Holder,</p>
+<p>As per RBI guidelines your KYC is pending. Your net banking access will be locked
+within 24 hours unless you update your KYC details.</p>
+<p>Update now at <a href="http://sbi-kyc-update.cn/yono/login">https://www.onlinesbi.sbi/kyc</a></p>
+<p>State Bank of India</p>
+</body></html>

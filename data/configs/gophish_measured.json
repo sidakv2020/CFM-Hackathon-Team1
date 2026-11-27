@@ -1,0 +1,81 @@
+{
+  "name": "GoPhish-measured users (PhishSim lab - mailbox quota 2026-11-27 10:15)",
+  "description": "User layer calibrated from GoPhish campaign 'PhishSim lab - mailbox quota 2026-11-27 10:15' on 2026-11-27: 2/8 clicked (25.0%, 95% CI 7.1%-59.1%), 0 reported. Other layers copied from the base configuration.",
+  "organisation": {
+    "name": "Veridian Labs",
+    "domains": [
+      "veridianlabs.com"
+    ]
+  },
+  "email_filter": {
+    "enabled": true,
+    "reject_dmarc_fail": true,
+    "dmarc_enforcement_rate": 0.7,
+    "quarantine_spf_fail": true,
+    "spf_fail_catch_rate": 0.5,
+    "blocked_extensions": [
+      ".exe",
+      ".scr",
+      ".bat",
+      ".cmd",
+      ".com",
+      ".pif",
+      ".vbs",
+      ".js"
+    ],
+    "scan_inside_archives": false,
+    "url_reputation_catch_rate": 0.3,
+    "content_score_threshold": 70,
+    "content_catch_rate": 0.5
+  },
+  "user_training": {
+    "level": "none",
+    "click_rate": 0.2807,
+    "cue_sensitivity": 0.3,
+    "report_rate": 0.0,
+    "source": {
+      "gophish_campaign": "PhishSim lab - mailbox quota 2026-11-27 10:15",
+      "metric": "clicked",
+      "name": "PhishSim lab - mailbox quota 2026-11-27 10:15",
+      "total": 8,
+      "sent": 8,
+      "opened": 2,
+      "clicked": 2,
+      "submitted": 1,
+      "reported": 0,
+      "errors": 0,
+      "open_rate": 0.25,
+      "click_rate": 0.25,
+      "submit_rate": 0.125,
+      "report_rate": 0.0,
+      "ci95": [
+        0.0715,
+        0.5907
+      ],
+      "lure_visibility": 0.6821428571428572
+    }
+  },
+  "application_control": {
+    "enabled": true,
+    "block_executables": true,
+    "block_scripts": false,
+    "block_macros": false,
+    "block_containers": false,
+    "block_rate": 0.95
+  },
+  "antivirus": {
+    "enabled": true,
+    "detection_rate": 0.6,
+    "payload_modifiers": {
+      "executable": 1.0,
+      "script": 0.8,
+      "macro": 0.75,
+      "container": 0.7,
+      "archive": 0.6
+    }
+  },
+  "segmentation": {
+    "enabled": true,
+    "containment_rate": 0.4
+  }
+}

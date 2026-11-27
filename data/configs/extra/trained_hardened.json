@@ -1,0 +1,27 @@
+{
+  "name": "C - Trained users + hardened controls",
+  "description": "Optional third configuration: trained users plus macro/script/ISO blocking, archive scanning, stronger AV and stricter segmentation. Shows the full defense-in-depth effect.",
+  "organisation": {
+    "name": "Veridian Labs",
+    "domains": ["veridianlabs.com"]
+  },
+  "email_filter": {
+    "dmarc_enforcement_rate": 0.95,
+    "spf_fail_catch_rate": 0.70,
+    "blocked_extensions": [".exe", ".scr", ".bat", ".cmd", ".com", ".pif", ".vbs", ".js", ".hta", ".iso", ".img", ".lnk", ".docm", ".xlsm", ".html", ".htm"],
+    "scan_inside_archives": true,
+    "url_reputation_catch_rate": 0.45,
+    "content_score_threshold": 60,
+    "content_catch_rate": 0.90
+  },
+  "user_training": {"level": "advanced"},
+  "application_control": {
+    "block_executables": true,
+    "block_scripts": true,
+    "block_macros": true,
+    "block_containers": true,
+    "block_rate": 0.98
+  },
+  "antivirus": {"detection_rate": 0.80},
+  "segmentation": {"containment_rate": 0.70}
+}

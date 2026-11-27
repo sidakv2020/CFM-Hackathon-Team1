@@ -1,0 +1,21 @@
+file,label,scenario
+email_01.eml,phishing,PayPal look-alike sender; link text shows paypal.com but opens paypal.com.account-verify.ru
+email_02.eml,genuine,Real GitHub password-reset email (all authentication passes)
+email_03.eml,phishing,Microsoft 365 password expiry from micros0ft-support.com (digit substitution)
+email_04.eml,phishing,CEO-fraud / BEC: gift-card request from a Gmail account using the CEO's name
+email_05.eml,genuine,Internal IT maintenance notice that uses the word 'urgent'
+email_06.eml,phishing,Supplier invoice with macro-enabled .docm and Reply-To to outlook.com
+email_07.eml,genuine,Newsletter sent through Mailchimp (envelope sender differs; DKIM/DMARC pass)
+email_08.eml,phishing,DHL parcel lure linking to a .zip download on a .top domain
+email_09.eml,phishing,Payroll phish from look-alike of our own domain (veridian-labs.com); passes SPF/DKIM/DMARC
+email_10.eml,genuine,Amazon.in shipping notification
+email_11.eml,phishing,Spoofed internal scanner email with Scan_0042.pdf.exe (SPF/DMARC fail)
+email_12.eml,genuine,Known vendor sends a PDF invoice and mentions bank details
+email_13.eml,phishing,FedEx customs lure with password-protected .zip
+email_14.eml,phishing,Netflix billing phish using an IDN homoglyph domain (xn--ntflix-3of.com)
+email_15.eml,genuine,Friend shares a Google Photos album from Gmail
+email_16.eml,phishing,Mailbox-quota phish linking to a raw IP address
+email_17.eml,genuine,LinkedIn message notification
+email_18.eml,phishing,DocuSign lure with an HTML attachment (credential harvest)
+email_19.eml,genuine,Colleague moves a meeting; .ics attachment and Zoom link; says 'ASAP'
+email_20.eml,phishing,Spoofed SBI KYC alert (DMARC fail) with Reply-To and link-text mismatch

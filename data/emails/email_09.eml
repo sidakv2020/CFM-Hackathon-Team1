@@ -1,0 +1,24 @@
+Return-Path: <hr@veridian-labs.com>
+Received: from mail.veridian-labs.com (mail.veridian-labs.com [5.181.156.77])
+	by mx.veridianlabs.com with ESMTPS id 6Ez7; Fri, 20 Nov 2026 09:47:30 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=veridian-labs.com;
+	dkim=pass header.d=veridian-labs.com;
+	dmarc=pass header.from=veridian-labs.com
+From: "Veridian Labs HR" <hr@veridian-labs.com>
+To: priya.sharma@veridianlabs.com
+Subject: Action needed: confirm your salary account before the November payroll run
+Date: Fri, 20 Nov 2026 09:47:26 +0530
+Message-ID: <email09.21148257@veridian-labs.com>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi Priya,</p>
+<p>As part of our migration to the new payroll provider, all employees must
+confirm their credentials and salary account on the Employee Self-Service portal
+before Monday. Employees who do not confirm may see a delay in their November salary.</p>
+<p><a href="https://portal.veridian-labs.com/ess/login">Employee Self-Service Portal</a></p>
+<p>Thank you for your cooperation,<br>
+Human Resources<br>Veridian Labs</p>
+</body></html>

@@ -1,0 +1,36 @@
+Return-Path: <billing@globexsupplies.com>
+Received: from mail.globexsupplies.com (mail.globexsupplies.com [52.172.14.90])
+	by mx.veridianlabs.com with ESMTPS id 3Vc8; Sat, 21 Nov 2026 15:40:00 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=globexsupplies.com;
+	dkim=pass header.d=globexsupplies.com;
+	dmarc=pass header.from=globexsupplies.com
+From: "Globex Supplies Billing" <billing@globexsupplies.com>
+To: ap@veridianlabs.com
+Subject: Invoice INV-2026-1104 for October deliveries
+Date: Sat, 21 Nov 2026 15:39:55 +0530
+Message-ID: <email12.14180626@globexsupplies.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixbound"
+
+--mixbound
+Content-Type: text/plain; charset="utf-8"
+
+Dear Accounts Payable team,
+
+Please find attached invoice INV-2026-1104 for the lab consumables delivered
+in October (PO 77120). Payment is due within 30 days as per our agreement.
+
+Our bank details remain unchanged from the vendor master record. If anything
+looks different from your records, please call us on the number in the contract.
+
+Kind regards,
+Meera Nair
+Billing, Globex Supplies Pvt Ltd
+
+--mixbound
+Content-Type: application/pdf
+Content-Disposition: attachment; filename="INV-2026-1104.pdf"
+
+
+--mixbound--

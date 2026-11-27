@@ -1,0 +1,5 @@
+# Core tool: Python 3.9+ standard library only (no install needed).
+# Optional: PNG charts for slides
+matplotlib>=3.5
+# Optional: rebuild the slide deck (scripts/build_slides.py)
+python-pptx>=1.0

@@ -1,0 +1,22 @@
+Return-Path: <0109018f2a@amazonses.com>
+Received: from a8-30.smtp-out.amazonses.com (a8-30.smtp-out.amazonses.com [54.240.8.30])
+	by mx.veridianlabs.com with ESMTPS id 0Pb5; Fri, 20 Nov 2026 18:14:09 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazon.in;
+	dmarc=pass header.from=amazon.in
+From: "Amazon.in" <auto-confirm@amazon.in>
+To: priya.sharma@veridianlabs.com
+Subject: Your Amazon.in order #408-5521983-1120344 has shipped
+Date: Fri, 20 Nov 2026 18:14:05 +0530
+Message-ID: <email10.28453634@amazon.in>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hello Priya,</p>
+<p>Good news! Your order of <b>"Practical Malware Analysis (Paperback)"</b> has shipped
+and is expected to arrive on Monday, 23 November.</p>
+<p><a href="https://www.amazon.in/gp/your-account/order-details?orderID=408-5521983-1120344">View or manage order</a></p>
+<p>We hope to see you again soon.<br>Amazon.in</p>
+</body></html>

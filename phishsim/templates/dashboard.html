@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishSim Dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --text: #191919; --text-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --good: #0aac23; --good-text: #006c10; --warning: #fbb315; --critical: #dc3c3d;
+  --accent: #257de0; --wash: rgba(37,125,224,0.08);
+  --l1: #257de0; --l2: #f47230; --l3: #00b894; --l4: #f2a600; --l5: #6a4ce2; --l6: #dc3c3d;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --text: #efefef; --text-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --good-text: #53c556; --accent: #338ced; --wash: rgba(51,140,237,0.12);
+    --l1: #338ced; --l2: #e76624; --l3: #00a888; --l4: #d28e05; --l5: #9887ef; --l6: #dc3c3d;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --text: #efefef; --text-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --good-text: #53c556; --accent: #338ced; --wash: rgba(51,140,237,0.12);
+  --l1: #338ced; --l2: #e76624; --l3: #00a888; --l4: #d28e05; --l5: #9887ef; --l6: #dc3c3d;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 0 64px; }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--page);
+  border-bottom: 1px solid var(--border); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; padding-block: 12px;
+  flex-wrap: wrap; }
+header.top strong { font-size: 15px; }
+nav a { color: var(--text-2); text-decoration: none; margin-right: 16px; font-size: 13px; }
+nav a:hover { color: var(--text); }
+section { scroll-margin-top: 56px; }
+h1 { font-size: 26px; margin: 32px 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 48px 0 4px; }
+h3 { font-size: 15px; margin: 0 0 2px; }
+.sub { color: var(--text-2); margin: 0 0 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; margin-top: 16px; }
+.hero { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+.hero .big { font-size: 56px; font-weight: 600; line-height: 1; }
+.hero p { margin: 4px 0; max-width: 560px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+  margin-top: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.tile .label { color: var(--text-2); font-size: 13px; }
+.tile .value { font-size: 28px; font-weight: 600; margin-top: 2px; }
+.tile .delta { font-size: 13px; color: var(--text-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 12px;
+  color: var(--text-2); font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.lk { width: 14px; height: 2px; display: inline-block; border-radius: 1px; }
+.chart { position: relative; overflow-x: auto; }
+.chart svg { display: block; }
+.chart text { fill: var(--text-2); font-size: 12px; font-family: inherit; }
+.chart .ink { fill: var(--text); }
+.seg-row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: center;
+  margin: 10px 0; }
+.seg-row .name { font-size: 13px; }
+.seg-row .name small { display: block; color: var(--text-2); }
+.seg { display: flex; gap: 2px; height: 28px; }
+.seg div { border-radius: 4px; min-width: 0; display: flex; align-items: center;
+  padding-left: 6px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap;
+  overflow: visible; cursor: default; }
+.seg div:hover, .seg div:focus { filter: brightness(1.12); outline: none; }
+.seg div.dark-ink { color: #0b0b0b; }
+@media (max-width: 640px) { .seg-row { grid-template-columns: 1fr; } }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 20; max-width: 320px; }
+#tip .v { font-weight: 600; font-size: 13px; }
+#tip .row { display: flex; align-items: center; gap: 6px; }
+#tip .muted { color: var(--text-2); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--text-2); font-weight: 500; border-bottom: 1px solid var(--axis);
+  padding: 6px 8px; white-space: nowrap; }
+td { border-bottom: 1px solid var(--grid); padding: 6px 8px; vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; }
+details.tv { margin-top: 12px; }
+details.tv summary { color: var(--text-2); cursor: pointer; font-size: 13px; }
+.meter { width: 90px; height: 8px; background: var(--grid); border-radius: 4px; display: inline-block;
+  vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 4px; }
+.status { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+tr.em { cursor: pointer; }
+tr.em:hover td { background: var(--wash); }
+tr.detail td { background: var(--page); }
+.ev { margin: 4px 0; }
+.ev b { font-variant-numeric: tabular-nums; display: inline-block; min-width: 36px; }
+.ev code { font-size: 12px; }
+.pill { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 0 8px;
+  font-size: 12px; color: var(--text-2); margin-right: 4px; }
+select, button { font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+.quiz-mail { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--page); }
+.quiz-mail .hdr { color: var(--text-2); font-size: 13px; }
+.quiz-mail .hdr b { color: var(--text); font-weight: 500; }
+.quiz-mail pre { white-space: pre-wrap; font: inherit; margin: 12px 0; }
+.qlink { color: var(--accent); text-decoration: underline; cursor: help; }
+#hoverbar { font-size: 12px; color: var(--text-2); min-height: 18px; margin-top: 6px;
+  font-family: ui-monospace, monospace; word-break: break-all; }
+.qbtns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.result-ok { color: var(--good-text); font-weight: 600; }
+.result-bad { color: var(--critical); font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.small { font-size: 13px; color: var(--text-2); }
+ul.tight { margin: 4px 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <strong>PhishSim</strong>
+  <nav>
+    <a href="#overview">Overview</a><a href="#stop">Simulation</a><a href="#triage">Triage</a>
+    <a href="#quiz">Quiz</a><a href="#method">Method</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="overview">
+    <h1>Phishing triage &amp; layered defense</h1>
+    <p class="sub" id="gen"></p>
+    <div class="card hero">
+      <div class="big" id="hero-num"></div>
+      <div><p id="hero-text"></p><p class="small" id="hero-sub"></p></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section id="stop">
+    <h2>Where attacks stop</h2>
+    <p class="sub">Share of all simulated attacks stopped by each layer (layers act in order; an attack is counted at the first layer that stops it).</p>
+    <div class="card">
+      <div class="legend" id="stop-legend"></div>
+      <div id="stop-bars"></div>
+      <details class="tv"><summary>Table view</summary><div class="tablewrap" id="stop-table"></div></details>
+    </div>
+
+    <h2>Attacks still active after each layer</h2>
+    <p class="sub">Every layer removes a share of what got past the previous one. Log scale, so each gridline is 10&times; fewer attacks.</p>
+    <div class="card">
+      <div class="legend" id="funnel-legend"></div>
+      <div class="chart" id="funnel"></div>
+      <details class="tv"><summary>Table view</summary><div class="tablewrap" id="funnel-table"></div></details>
+    </div>
+
+    <h2>Chance each phishing email passes all layers</h2>
+    <p class="sub">Monte Carlo estimate per email. Business email compromise (BEC) and close look-alike domains get through the most, because only the filter and the user can stop them.</p>
+    <div class="card">
+      <div class="legend" id="pe-legend"></div>
+      <div class="chart" id="per-email"></div>
+      <details class="tv"><summary>Table view</summary><div class="tablewrap" id="pe-table"></div></details>
+    </div>
+
+    <h2>Layer-by-layer breakdown</h2>
+    <p class="sub">Probability that each layer stops the attack, given that it got that far. A dash means the layer does not apply (for example, antivirus cannot stop a gift-card scam).</p>
+    <div class="card">
+      <label class="small">Configuration <select id="cfg-select"></select></label>
+      <div class="tablewrap" id="layer-table" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="triage">
+    <h2>Email triage</h2>
+    <p class="sub" id="triage-sub"></p>
+    <div class="card">
+      <div class="tablewrap"><table id="triage-table"></table></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz: phishing or genuine?</h2>
+    <p class="sub">Look at each email as a user would see it. Hover over a link to see where it really goes. Then decide.</p>
+    <div class="card" id="quiz-card"></div>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>1. Triage (per email)</h3>
+        <p class="small">Rule engine in the SpamAssassin style: each rule adds points to a 0&ndash;100 risk score. Score &ge; <span id="thr"></span> means phishing.</p>
+        <ul class="tight small">
+          <li>Header: From vs Reply-To / Return-Path, display-name spoofing, free-mail sender posing as an executive</li>
+          <li>Authentication-Results: SPF, DKIM, DMARC</li>
+          <li>Links: link text vs real address, look-alike domains, IP links, shorteners, punycode</li>
+          <li>Attachments (name + type only): executables, scripts, macros, ISO/LNK, HTML, archives, double extensions</li>
+          <li>Content: urgency, threats, credential or payment requests, secrecy</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Layer simulation</h3>
+        <p class="small">Each phishing email is replayed 10,000 times against five layers. Each layer that applies gets one random chance to stop the attack:</p>
+        <ul class="tight small">
+          <li><b>Email filter</b>: DMARC/SPF enforcement, blocked extensions, URL reputation, content score</li>
+          <li><b>User</b>: P(click) = base rate &times; (1 + (0.5 &minus; visibility) &times; 2 &times; cue sensitivity)</li>
+          <li><b>Application control</b>: blocks executables, scripts, macros or ISOs if the policy allows</li>
+          <li><b>Antivirus</b>: detection rate &times; payload modifier</li>
+          <li><b>Segmentation</b>: contains malware or stolen credentials</li>
+        </ul>
+        <p class="small">The exact probability (the product of the per-layer pass rates) is shown next to the Monte Carlo result as a check.</p>
+      </div>
+      <div class="card">
+        <h3>3. Why this is not SpamAssassin or GoPhish</h3>
+        <p class="small">SpamAssassin gives each email a score but does not show how the defense layers combine. GoPhish runs phishing campaigns but does not model the layers. PhishSim joins the two: per-email evidence feeds a model of the full defense stack, so you can see how awareness training and technical controls multiply each other's effect.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="tip" hidden></div>
+
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+(function () {
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const LAYERS = D.layers.concat([D.passed]);
+const LVARS = ["--l1", "--l2", "--l3", "--l4", "--l5", "--l6"];
+const SVARS = ["--s1", "--s2", "--s3"];
+const DARK_INK = { "--l4": true };       // yellow fill takes near-black label
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $ = id => document.getElementById(id);
+const pct = (x, d = 1) => (x * 100).toFixed(d) + "%";
+const fmtP = x => x === 0 ? "0%" : x < 0.001 ? (x * 100).toFixed(3) + "%" : x < 0.1 ? (x * 100).toFixed(2) + "%" : (x * 100).toFixed(1) + "%";
+const SVGNS = "http://www.w3.org/2000/svg";
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "style") n.style.cssText = v; else if (k === "class") n.className = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+}
+function sv(tag, attrs, ...kids) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  for (const k of kids) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+}
+// ---------- tooltip (values lead, labels follow; textContent only)
+const tip = $("tip");
+function showTip(evt, title, rows) {
+  tip.replaceChildren(el("div", { class: "muted" }, title),
+    ...rows.map(r => el("div", { class: "row" },
+      r.color ? el("span", { class: "lk", style: "background:" + r.color }) : null,
+      el("span", { class: "v" }, r.value), el("span", { class: "muted" }, r.label))));
+  tip.hidden = false;
+  const x = evt.clientX ?? (evt.target.getBoundingClientRect().left + 10);
+  const y = evt.clientY ?? (evt.target.getBoundingClientRect().top);
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, x + 14) + "px";
+  tip.style.top = Math.max(8, y - h - 10) + "px";
+}
+function hideTip() { tip.hidden = true; }
+function table(head, rows, numCols) {
+  const t = el("table", {}, el("thead", {}, el("tr", {}, head.map((h, i) =>
+    el("th", { class: numCols.includes(i) ? "num" : "" }, h)))));
+  const tb = el("tbody");
+  rows.forEach(r => tb.append(el("tr", {}, r.map((c, i) => el("td", { class: numCols.includes(i) ? "num" : "" }, c)))));
+  t.append(tb);
+  return t;
+}
+function legend(target, items, kind) {
+  $(target).replaceChildren(...items.map(it => el("span", {},
+    el("span", { class: kind === "line" ? "lk" : "sw", style: "background:var(" + it.v + ")" }), it.name)));
+}
+
+// ---------- overview
+const cfgs = D.configs, A = cfgs[0], B = cfgs[1] || cfgs[0], ev = D.evaluation;
+$("gen").textContent = `Generated ${D.generated} · ${D.emails.length} emails analysed · ` +
+  `${cfgs.length} layer configurations · ${A.runs.toLocaleString()} runs per phishing email`;
+const factor = B.pass_rate > 0 ? A.pass_rate / B.pass_rate : Infinity;
+$("hero-num").textContent = isFinite(factor) ? factor.toFixed(1) + "×" : "∞";
+$("hero-text").textContent = `fewer successful attacks with "${B.name}" than with "${A.name}": ` +
+  `the chance a phishing email passes every layer drops from ${fmtP(A.pass_rate)} to ${fmtP(B.pass_rate)}.`;
+$("hero-sub").textContent = `Per 1,000 phishing emails that reach the gateway: ${(A.pass_rate * 1000).toFixed(1)} → ` +
+  `${(B.pass_rate * 1000).toFixed(1)} compromises. The technical controls are identical in both, so the difference comes from awareness training alone.`;
+const tiles = [
+  { label: "Classification accuracy", value: `${ev.correct} / ${ev.total}`,
+    delta: `${pct(ev.accuracy)} · precision ${pct(ev.precision)} · recall ${pct(ev.recall)}` },
+  ...cfgs.map(c => ({ label: `Pass-through: ${c.name}`, value: fmtP(c.pass_rate),
+    delta: `exact ${fmtP(c.analytic)} · training: ${c.training}` })),
+  { label: "Attacks users reported (B)", value: B.reported.toLocaleString(),
+    delta: `vs ${A.reported.toLocaleString()} untrained, in the same number of runs` },
+];
+const SA = D.spamassassin;
+if (SA) {
+  let ok = 0, n = 0;
+  D.emails.forEach(e => { const s = SA.scores[e.file]; if (!s || s.score == null || !e.truth) return;
+    n++; if ((s.score >= SA.threshold ? "phishing" : "genuine") === e.truth) ok++; });
+  tiles.splice(1, 0, { label: "SpamAssassin accuracy (same emails)", value: `${ok} / ${n}`,
+    delta: `score ≥ ${SA.threshold.toFixed(1)} = spam · PhishSim: ${ev.correct} / ${ev.total}` });
+}
+$("tiles").replaceChildren(...tiles.map(t => el("div", { class: "tile" },
+  el("div", { class: "label" }, t.label), el("div", { class: "value" }, t.value), el("div", { class: "delta" }, t.delta))));
+
+// ---------- chart 1: tall segmented bars
+legend("stop-legend", LAYERS.map((n, i) => ({ name: n, v: LVARS[i] })), "rect");
+const stopBars = $("stop-bars");
+cfgs.forEach(c => {
+  const total = c.runs * c.emails.length;
+  const seg = el("div", { class: "seg", role: "img",
+    "aria-label": c.name + ": " + LAYERS.map(l => `${l} ${pct(c.stops[l] / total)}`).join(", ") });
+  LAYERS.forEach((l, i) => {
+    const share = c.stops[l] / total;
+    if (share <= 0) return;
+    const b = el("div", { tabindex: "0", class: DARK_INK[LVARS[i]] ? "dark-ink" : "",
+      style: `flex:${share} 1 0;background:var(${LVARS[i]})` });
+    const lab = share >= 0.1 ? pct(share, 0) : pct(share);
+    b.dataset.label = lab;
+    const handler = e => showTip(e, c.name, [{ value: pct(share, 2), label: l, color: `var(${LVARS[i]})` },
+      { value: c.stops[l].toLocaleString(), label: "simulated attacks" }]);
+    b.addEventListener("pointermove", handler); b.addEventListener("focus", handler);
+    b.addEventListener("pointerleave", hideTip); b.addEventListener("blur", hideTip);
+    seg.append(b);
+  });
+  stopBars.append(el("div", { class: "seg-row" },
+    el("div", { class: "name" }, c.name, el("small", {}, `passes all layers: ${fmtP(c.pass_rate)}`)), seg));
+});
+function fitSegLabels() {   // print share only where it fits with padding
+  stopBars.querySelectorAll(".seg div").forEach(b => {
+    const s = el("span", {}, b.dataset.label);
+    b.replaceChildren(s);
+    if (s.offsetWidth + 14 > b.clientWidth) b.replaceChildren();
+  });
+}
+fitSegLabels(); window.addEventListener("resize", fitSegLabels);
+$("stop-table").append(table(["Layer", ...cfgs.map(c => c.name)],
+  LAYERS.map(l => [l, ...cfgs.map(c => pct(c.stops[l] / (c.runs * c.emails.length), 2))]),
+  cfgs.map((_, i) => i + 1)));
+
+// ---------- chart 2: survivors funnel (line, log y, crosshair)
+function drawFunnel() {
+  const host = $("funnel"); host.replaceChildren();
+  const W = Math.max(560, host.clientWidth), H = 300, m = { l: 56, r: 72, t: 12, b: 44 };
+  const xs = ["Delivered", ...D.layers.map(l => "after " + l)];
+  const all = cfgs.flatMap(c => c.survivors).filter(v => v > 0);
+  const lo = Math.pow(10, Math.floor(Math.log10(Math.min(...all))));
+  const inset = 36, span = (W - m.l - m.r - inset) / (xs.length - 1);
+  const X = i => m.l + inset + i * span;
+  const Y = v => { v = Math.max(v, lo); return m.t + (H - m.t - m.b) * (1 - (Math.log10(v) - Math.log10(lo)) / (0 - Math.log10(lo))); };
+  const svg = sv("svg", { width: W, height: H, role: "img", "aria-label": "Attacks still active after each layer" });
+  for (let p = Math.log10(lo); p <= 0; p++) {
+    const v = Math.pow(10, p), y = Y(v);
+    svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: css("--grid"), "stroke-width": 1 }));
+    svg.append(sv("text", { x: m.l - 8, y: y + 4, "text-anchor": "end" }, v >= 0.01 ? pct(v, 0) : pct(v, Math.max(0, -p - 2))));
+  }
+  xs.forEach((x, i) => {
+    const words = x.split(" ");
+    const t = sv("text", { x: X(i), y: H - m.b + 18, "text-anchor": "middle" });
+    t.append(sv("tspan", { x: X(i), dy: 0 }, words[0]));
+    if (words.length > 1) t.append(sv("tspan", { x: X(i), dy: 14 }, words.slice(1).join(" ")));
+    svg.append(t);
+  });
+  const cross = sv("line", { y1: m.t, y2: H - m.b, stroke: css("--axis"), "stroke-width": 1, visibility: "hidden" });
+  svg.append(cross);
+  cfgs.forEach((c, j) => {
+    const col = css(SVARS[j % 3]);
+    const d = c.survivors.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1)).join("");
+    svg.append(sv("path", { d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    c.survivors.forEach((v, i) => svg.append(sv("circle", { cx: X(i), cy: Y(v), r: 4, fill: col, stroke: css("--surface"), "stroke-width": 2 })));
+    const last = c.survivors[c.survivors.length - 1];
+    svg.append(sv("text", { x: X(xs.length - 1) + 10, y: Y(last) + 4, class: "ink" }, fmtP(last)));
+  });
+  const hit = sv("rect", { x: m.l - 20, y: m.t, width: W - m.l - m.r + 40, height: H - m.t - m.b, fill: "transparent" });
+  hit.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(xs.length - 1, Math.round((e.clientX - r.left - m.l - inset) / span)));
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    showTip(e, xs[i], cfgs.map((c, j) => ({ value: fmtP(c.survivors[i]), label: c.name, color: css(SVARS[j % 3]) })));
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+  svg.append(hit);
+  host.append(svg);
+}
+legend("funnel-legend", cfgs.map((c, j) => ({ name: c.name, v: SVARS[j % 3] })), "line");
+$("funnel-table").append(table(["Stage", ...cfgs.map(c => c.name)],
+  ["Delivered", ...D.layers.map(l => "after " + l)].map((s, i) => [s, ...cfgs.map(c => fmtP(c.survivors[i]))]),
+  cfgs.map((_, i) => i + 1)));
+
+// ---------- chart 3: per-email grouped horizontal bars
+function drawPerEmail() {
+  const host = $("per-email"); host.replaceChildren();
+  const order = A.emails.map((e, i) => i).sort((a, b) => A.emails[b].pass_rate - A.emails[a].pass_rate);
+  const n = cfgs.length, bh = Math.min(8, 20 / n), gap = 2, rowH = n * (bh + gap) + 14;
+  const W = Math.max(560, host.clientWidth), m = { l: 200, r: 64, t: 8, b: 28 };
+  const H = m.t + m.b + rowH * order.length;
+  const max = Math.max(...cfgs.flatMap(c => c.emails.map(e => e.pass_rate)), 0.01);
+  const step = max > 0.2 ? 0.05 : max > 0.08 ? 0.02 : 0.01;
+  const top = Math.ceil(max / step) * step;
+  const X = v => m.l + (W - m.l - m.r) * v / top;
+  const svg = sv("svg", { width: W, height: H, role: "img", "aria-label": "Pass-through per phishing email" });
+  for (let v = 0; v <= top + 1e-9; v += step) {
+    svg.append(sv("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: v === 0 ? css("--axis") : css("--grid"), "stroke-width": 1 }));
+    svg.append(sv("text", { x: X(v), y: H - m.b + 16, "text-anchor": "middle" }, pct(v, 0)));
+  }
+  order.forEach((idx, k) => {
+    const y0 = m.t + k * rowH + 7;
+    const e = A.emails[idx];
+    svg.append(sv("text", { x: m.l - 10, y: y0 + (n * (bh + gap)) / 2 + 4, "text-anchor": "end", class: "ink" },
+      `${e.file.replace(".eml", "")} · ${e.vector.replace("_", " ")}`));
+    cfgs.forEach((c, j) => {
+      const v = c.emails[idx].pass_rate, w = Math.max(0, X(v) - X(0));
+      const y = y0 + j * (bh + gap);
+      const r = Math.min(4, bh / 2, w);
+      // 4px rounded data-end, square at the baseline
+      const p = w < 0.5 ? `M${X(0)},${y}h0.5v${bh}h-0.5z` :
+        `M${X(0)},${y}h${w - r}a${r},${r} 0 0 1 ${r},${r}v${bh - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - r)}z`;
+      svg.append(sv("path", { d: p, fill: css(SVARS[j % 3]) }));
+    });
+    const hit = sv("rect", { x: 0, y: y0 - 6, width: W, height: rowH, fill: "transparent", tabindex: 0 });
+    const h = ev2 => showTip(ev2, `${e.file} · ${e.subject}`,
+      cfgs.map((c, j) => ({ value: fmtP(c.emails[idx].pass_rate), label: c.name, color: css(SVARS[j % 3]) })));
+    hit.addEventListener("pointermove", h); hit.addEventListener("focus", h);
+    hit.addEventListener("pointerleave", hideTip); hit.addEventListener("blur", hideTip);
+    svg.append(hit);
+  });
+  host.append(svg);
+}
+legend("pe-legend", cfgs.map((c, j) => ({ name: c.name, v: SVARS[j % 3] })), "rect");
+$("pe-table").append(table(["Email", "Vector", "Score", ...cfgs.map(c => c.name)],
+  A.emails.map((e, i) => [e.file, e.vector, e.score, ...cfgs.map(c => `${fmtP(c.emails[i].pass_rate)} (exact ${fmtP(c.emails[i].analytic)})`)]),
+  [2, ...cfgs.map((_, i) => i + 3)]));
+
+// ---------- layer breakdown table
+const sel = $("cfg-select");
+cfgs.forEach((c, i) => sel.append(el("option", { value: i }, c.name)));
+function drawLayerTable() {
+  const c = cfgs[+sel.value];
+  const rows = c.emails.map(e => [e.file, e.vector.replace("_", " "),
+    ...e.steps.map(s => s.applies ? pct(s.stop, 1) : "–"), fmtP(e.pass_rate), fmtP(e.analytic)]);
+  const t = table(["Email", "Vector", ...D.layers, "Pass (MC)", "Exact"], rows, [2, 3, 4, 5, 6, 7, 8]);
+  t.querySelectorAll("tbody tr").forEach((tr, i) => {
+    tr.title = c.emails[i].steps.map(s => `${s.layer}: ${s.reason}`).join("\n");
+  });
+  $("layer-table").replaceChildren(t, el("p", { class: "small" }, "Hover over a row to see why each layer has that probability."));
+}
+sel.addEventListener("change", drawLayerTable);
+
+// ---------- triage table
+$("triage-sub").textContent = `Risk score 0–100 from header, authentication, link, attachment and content rules. ` +
+  `Score ≥ ${D.threshold} = phishing. Click a row to see the evidence and advice.` +
+  (SA ? ` The SpamAssassin column shows its score for the same email (≥ ${SA.threshold.toFixed(1)} = spam; hover for the rules that fired).` : "");
+$("thr").textContent = D.threshold;
+function verdictCell(v) {
+  const map = { "PHISHING": ["--critical", "⚠ Phishing"], "SUSPICIOUS": ["--warning", "◆ Suspicious"], "LIKELY GENUINE": ["--good", "✓ Genuine"] };
+  const [c, t] = map[v];
+  return el("span", { class: "status" }, el("span", { class: "dot", style: `background:var(${c})` }), t);
+}
+function saCell(r, truth) {
+  if (!r || r.score == null) return el("td", { class: "num" }, "–");
+  const pred = r.score >= SA.threshold ? "phishing" : "genuine";
+  const td = el("td", { class: "num", style: "white-space:nowrap" },
+    r.score.toFixed(1) + (truth ? (pred === truth ? " ✓" : " ✗") : ""));
+  td.title = "SpamAssassin rules: " + (r.rules.join(", ") || "none");
+  return td;
+}
+function drawTriage() {
+  const t = $("triage-table");
+  t.replaceChildren(el("thead", {}, el("tr", {}, ["File", "Subject / sender", "Risk score", "Verdict", "Actual", "Similarity", "Vector", ...(SA ? ["SpamAssassin"] : [])].map((h, i) =>
+    el("th", { class: i === 5 || i === 7 ? "num" : "" }, h)))));
+  const tb = el("tbody");
+  D.emails.forEach(e => {
+    const sevVar = e.score >= 75 ? "--critical" : e.score >= 40 ? "--critical" : e.score >= 20 ? "--warning" : "--good";
+    const ok = e.truth ? e.truth === e.predicted : null;
+    const row = el("tr", { class: "em", tabindex: 0 },
+      el("td", {}, e.file),
+      el("td", {}, el("div", {}, e.subject), el("div", { class: "small" }, e.from)),
+      el("td", { style: "white-space:nowrap" }, el("span", { class: "meter" }, el("i", { style: `width:${e.score}%;background:var(${sevVar})` })), String(e.score)),
+      el("td", {}, verdictCell(e.verdict)),
+      el("td", { style: "white-space:nowrap" }, e.truth ? `${e.truth} ${ok ? "✓" : "✗ miss"}` : "–"),
+      el("td", { class: "num" }, e.domain_similarity ? e.domain_similarity.toFixed(2) : "–"),
+      el("td", {}, e.predicted === "phishing" ? e.vector.replace("_", " ") : "–"),
+      SA ? saCell(SA.scores[e.file], e.truth) : null);
+    const ev = e.evidence.slice().sort((a, b) => b.points - a.points);
+    const det = el("tr", { class: "detail", hidden: "" }, el("td", { colspan: SA ? 8 : 7 },
+      el("div", { class: "cols" },
+        el("div", {}, el("h3", {}, "Evidence"),
+          ...ev.map(x => el("div", { class: "ev" }, el("b", {}, (x.points > 0 ? "+" : "") + x.points), " ",
+            el("code", {}, x.rule), " – ", x.detail))),
+        el("div", {}, el("h3", {}, "Advice for the user"), el("ul", { class: "tight" }, ...e.advice.map(a => el("li", {}, a))),
+          el("p", { class: "small" }, `SPF=${e.auth.spf} · DKIM=${e.auth.dkim} · DMARC=${e.auth.dmarc}` +
+            (e.reply_to ? ` · Reply-To: ${e.reply_to}` : "") +
+            (e.attachments.length ? ` · Attachments: ${e.attachments.map(a => a.name).join(", ")}` : "") +
+            (e.predicted === "phishing" ? ` · Red-flag visibility to users: ${e.visibility}` : ""))))));
+    const toggle = () => { det.hidden = !det.hidden; };
+    row.addEventListener("click", toggle);
+    row.addEventListener("keydown", k => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); toggle(); } });
+    tb.append(row, det);
+  });
+  t.append(tb);
+}
+
+// ---------- quiz
+const quiz = { order: [], i: 0, score: 0, answered: false };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz() { quiz.order = shuffle(D.emails.filter(e => e.truth).map((_, i) => i)); quiz.i = 0; quiz.score = 0; drawQuiz(); }
+function renderBody(e, hover) {
+  const pre = el("pre");
+  let text = e.body;
+  const links = e.links.filter(l => l.text);
+  if (!links.length) { pre.textContent = text; return pre; }
+  // Replace each link's visible text with a hoverable anchor showing the real URL
+  let rest = text;
+  for (const l of links) {
+    const at = rest.indexOf(l.text);
+    if (at < 0) continue;
+    pre.append(rest.slice(0, at));
+    const a = el("span", { class: "qlink", tabindex: 0 }, l.text);
+    const on = () => { hover.textContent = "Real address: " + l.href; };
+    a.addEventListener("pointerenter", on); a.addEventListener("focus", on);
+    a.addEventListener("pointerleave", () => { hover.textContent = ""; });
+    pre.append(a);
+    rest = rest.slice(at + l.text.length);
+  }
+  pre.append(rest);
+  return pre;
+}
+function drawQuiz() {
+  const card = $("quiz-card");
+  if (quiz.i >= quiz.order.length) {
+    const n = quiz.order.length, s = quiz.score;
+    card.replaceChildren(el("h3", {}, `You scored ${s} / ${n}`),
+      el("p", { class: "small" }, s >= n - 2 ? "Excellent: you would be a strong human layer." :
+        s >= n * 0.7 ? "Good. Review the emails you missed: look-alike domains and Reply-To tricks are the usual culprits." :
+        "Untrained-user territory. Hover over links, check the sender domain letter by letter, and be suspicious of urgency."),
+      el("button", { class: "primary" }, "Play again"));
+    card.querySelector("button").addEventListener("click", startQuiz);
+    return;
+  }
+  const e = D.emails[quiz.order[quiz.i]];
+  quiz.answered = false;
+  const hover = el("div", { id: "hoverbar" });
+  const result = el("div");
+  const mail = el("div", { class: "quiz-mail" },
+    el("div", { class: "hdr" }, "From: ", el("b", {}, e.from)),
+    e.reply_to ? el("div", { class: "hdr" }, "Reply-To: ", el("b", {}, e.reply_to)) : null,
+    el("div", { class: "hdr" }, "Subject: ", el("b", {}, e.subject)),
+    renderBody(e, hover),
+    ...e.links.filter(l => !l.text || !e.body.includes(l.text)).map(l => el("div", { class: "small" }, "Link: ", el("span", { class: "qlink" }, l.href))),
+    e.attachments.length ? el("div", {}, ...e.attachments.map(a => el("span", { class: "pill" }, "📎 " + a.name))) : null,
+    hover);
+  const answer = guess => {
+    if (quiz.answered) return;
+    quiz.answered = true;
+    const ok = guess === e.truth;
+    if (ok) quiz.score++;
+    btns.querySelectorAll("button").forEach(b => b.disabled = true);
+    const top = e.evidence.filter(x => x.points > 0).sort((a, b) => b.points - a.points).slice(0, 4);
+    result.replaceChildren(
+      el("p", {}, el("span", { class: ok ? "result-ok" : "result-bad" }, ok ? "Correct. " : "Not quite. "),
+        `This email is ${e.truth}. PhishSim score: ${e.score}/100 (${e.verdict.toLowerCase()}).`),
+      top.length ? el("ul", { class: "tight small" }, ...top.map(x => el("li", {}, x.detail))) : el("p", { class: "small" }, "No red flags: authentication passes and links go to the sender's own domain."),
+      el("p", { class: "small" }, "Tip: " + (e.advice[1] || e.advice[0])),
+      el("button", { class: "primary" }, quiz.i + 1 < quiz.order.length ? "Next email" : "See score"));
+    result.querySelector("button").addEventListener("click", () => { quiz.i++; drawQuiz(); });
+  };
+  const btns = el("div", { class: "qbtns" }, el("button", {}, "⚠ Phishing"), el("button", {}, "✓ Looks genuine"));
+  btns.children[0].addEventListener("click", () => answer("phishing"));
+  btns.children[1].addEventListener("click", () => answer("genuine"));
+  card.replaceChildren(el("div", { class: "small" }, `Email ${quiz.i + 1} of ${quiz.order.length} · score ${quiz.score}`), mail, btns, result);
+}
+
+function drawAll() { drawFunnel(); drawPerEmail(); }
+drawAll(); drawLayerTable(); drawTriage(); startQuiz();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Return-Path: <it-helpdesk@mail-veridianlabs.support>
+Received: from mail-veridianlabs.support (unknown [185.234.72.19])
+	by mx.veridianlabs.com with ESMTP id 8Np4; Tue, 24 Nov 2026 08:55:20 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=mail-veridianlabs.support;
+	dkim=none;
+	dmarc=none header.from=mail-veridianlabs.support
+From: "IT Helpdesk" <it-helpdesk@mail-veridianlabs.support>
+To: priya.sharma@veridianlabs.com
+Subject: Mailbox quota exceeded (99%) - incoming mail suspended
+Date: Tue, 24 Nov 2026 08:55:16 +0530
+Message-ID: <email16.51119175@mail-veridianlabs.support>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Email User,</p>
+<p>Your mailbox has exceeded its storage limit. Incoming messages are suspended
+and will be returned to senders.</p>
+<p>To restore your mailbox, sign in to verify your account and request extra quota:</p>
+<p><a href="http://185.234.72.19/owa/quota/login.php">Restore mailbox</a></p>
+<p>IT Helpdesk</p>
+</body></html>

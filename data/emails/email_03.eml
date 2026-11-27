@@ -1,0 +1,23 @@
+Return-Path: <alerts@micros0ft-support.com>
+Received: from vps-2231.hostkey.example (unknown [194.87.31.20])
+	by mx.veridianlabs.com with ESMTP id 3Kp1; Tue, 17 Nov 2026 07:45:02 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=softfail smtp.mailfrom=micros0ft-support.com;
+	dkim=none;
+	dmarc=none header.from=micros0ft-support.com
+From: "Microsoft 365 Admin" <no-reply@micros0ft-support.com>
+To: priya.sharma@veridianlabs.com
+Subject: Password expiry notice for priya.sharma@veridianlabs.com
+Date: Tue, 17 Nov 2026 07:44:58 +0530
+Message-ID: <email03.54883573@micros0ft-support.com>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear User,</p>
+<p>The password for your Microsoft 365 account <b>priya.sharma@veridianlabs.com</b>
+expires today. To keep using your mailbox you must confirm your password immediately.</p>
+<p><a href="https://micros0ft-support.com/owa/auth/keep-password.aspx">Keep Current Password</a></p>
+<p>If you do not act now your account will be disabled and emails will be permanently deleted.</p>
+<p>Microsoft 365 Security</p>
+</body></html>

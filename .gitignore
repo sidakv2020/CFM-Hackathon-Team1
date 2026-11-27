@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# GoPhish: 64 MB binary, local database (holds the admin API key) and TLS private key
+gophish-v0.12.1-linux-64bit/gophish
+gophish-v0.12.1-linux-64bit/gophish.db
+gophish-v0.12.1-linux-64bit/*.key
+gophish-v0.12.1-linux-64bit/*.crt
+# lab outputs
+data/gophish_inbox/
+reports/gophish.log
+
+# third-party GoPhish release (binary, database, keys) and generated outputs
+gophish-v0.12.1-linux-64bit/
+reports/
+outputs/
+docs/*.pptx
+.~lock.*#

@@ -1,0 +1,23 @@
+Return-Path: <s-1c8f2d@bounce.linkedin.com>
+Received: from mailb-dc.linkedin.com (mailb-dc.linkedin.com [108.174.6.218])
+	by mx.veridianlabs.com with ESMTPS id 4Hj6; Tue, 24 Nov 2026 13:16:02 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=bounce.linkedin.com;
+	dkim=pass header.d=linkedin.com;
+	dmarc=pass header.from=linkedin.com
+From: LinkedIn <messages-noreply@linkedin.com>
+To: priya.sharma@veridianlabs.com
+Subject: Vikram Rao sent you a message
+Date: Tue, 24 Nov 2026 13:15:58 +0530
+Message-ID: <email17.93978071@linkedin.com>
+List-Unsubscribe: <https://www.linkedin.com/comm/psettings/email-unsubscribe?lipi=abc>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi Priya,</p>
+<p><b>Vikram Rao</b>, Security Engineer at Northwind Analytics, sent you a message:</p>
+<p><i>"Great talk at the DFIR meetup last week. Would love to connect and swap notes on email forensics."</i></p>
+<p><a href="https://www.linkedin.com/comm/messaging/thread/2-YTQ5ZDk3">View message</a></p>
+<p><a href="https://www.linkedin.com/comm/psettings/email-unsubscribe?lipi=abc">Unsubscribe</a></p>
+</body></html>

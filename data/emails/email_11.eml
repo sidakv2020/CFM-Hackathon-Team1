@@ -1,0 +1,21 @@
+Return-Path: <scanner@veridianlabs.com>
+Received: from unknown (HELO printsrv) ([176.113.115.6])
+	by mx.veridianlabs.com with SMTP id 1Mn0; Sat, 21 Nov 2026 10:22:15 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=fail smtp.mailfrom=veridianlabs.com;
+	dkim=none;
+	dmarc=fail (p=quarantine) header.from=veridianlabs.com
+From: "Xerox WorkCentre" <scanner@veridianlabs.com>
+To: priya.sharma@veridianlabs.com
+Subject: Scanned document from WorkCentre-3F (2 pages)
+Date: Sat, 21 Nov 2026 10:22:11 +0530
+Message-ID: <email11.48355616@veridianlabs.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+A document was scanned and sent to you using the Xerox WorkCentre on floor 3.
+
+Number of pages: 2
+Attachment file type: PDF
+
+[Attachment: Scan_0042_2026-11-21.pdf.exe (application/x-msdownload)]

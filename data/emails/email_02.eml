@@ -1,0 +1,30 @@
+Return-Path: <noreply@github.com>
+Received: from out-21.smtp.github.com (out-21.smtp.github.com [192.30.252.204])
+	by mx.veridianlabs.com with ESMTPS id 1Ab9; Mon, 16 Nov 2026 10:02:11 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=github.com;
+	dkim=pass header.d=github.com;
+	dmarc=pass header.from=github.com
+From: GitHub <noreply@github.com>
+To: priya.sharma@veridianlabs.com
+Subject: [GitHub] Please reset your password
+Date: Mon, 16 Nov 2026 10:02:09 +0530
+Message-ID: <reset-5512@github.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi priya-sharma,
+
+We heard that you lost your GitHub password. Sorry about that!
+
+You can use the following link to reset your password:
+
+https://github.com/password_reset/8f2c1d0e9a7b
+
+If you don't use this link within 3 hours, it will expire. To get a new
+password reset link, visit https://github.com/password_reset
+
+If you did not request this, you can safely ignore this email.
+
+Thanks,
+The GitHub Team

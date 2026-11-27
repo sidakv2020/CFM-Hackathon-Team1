@@ -1,0 +1,39 @@
+{
+  "name": "A - Untrained users",
+  "description": "Typical SME baseline: standard gateway, endpoint AV and basic app control. Staff have had no phishing-awareness training.",
+  "organisation": {
+    "name": "Veridian Labs",
+    "domains": ["veridianlabs.com"]
+  },
+  "email_filter": {
+    "enabled": true,
+    "reject_dmarc_fail": true,
+    "dmarc_enforcement_rate": 0.70,
+    "quarantine_spf_fail": true,
+    "spf_fail_catch_rate": 0.50,
+    "blocked_extensions": [".exe", ".scr", ".bat", ".cmd", ".com", ".pif", ".vbs", ".js"],
+    "scan_inside_archives": false,
+    "url_reputation_catch_rate": 0.30,
+    "content_score_threshold": 70,
+    "content_catch_rate": 0.50
+  },
+  "user_training": {
+    "level": "none"
+  },
+  "application_control": {
+    "enabled": true,
+    "block_executables": true,
+    "block_scripts": false,
+    "block_macros": false,
+    "block_containers": false,
+    "block_rate": 0.95
+  },
+  "antivirus": {
+    "enabled": true,
+    "detection_rate": 0.60
+  },
+  "segmentation": {
+    "enabled": true,
+    "containment_rate": 0.40
+  }
+}

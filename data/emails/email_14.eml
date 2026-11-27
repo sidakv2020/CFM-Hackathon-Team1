@@ -1,0 +1,23 @@
+Return-Path: <billing@netflix-billing-update.info>
+Received: from netflix-billing-update.info (unknown [62.233.50.19])
+	by mx.veridianlabs.com with ESMTP id 2Rf9; Sun, 22 Nov 2026 21:11:40 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=netflix-billing-update.info;
+	dkim=pass header.d=netflix-billing-update.info;
+	dmarc=pass header.from=netflix-billing-update.info
+From: "Netflix" <billing@netflix-billing-update.info>
+To: priya.sharma@veridianlabs.com
+Subject: Your membership is on hold
+Date: Sun, 22 Nov 2026 21:11:36 +0530
+Message-ID: <email14.52240545@netflix-billing-update.info>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi,</p>
+<p>We're having some trouble with your current billing information. We'll try again,
+but in the meantime you may want to update your payment details.</p>
+<p><a href="https://xn--ntflix-3of.com/account/billing">Update account now</a></p>
+<p>Your Netflix membership will be suspended if the payment is not completed.</p>
+<p>- Your friends at Netflix</p>
+</body></html>

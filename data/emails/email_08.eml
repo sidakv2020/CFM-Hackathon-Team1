@@ -1,0 +1,23 @@
+Return-Path: <noreply@dhl-parcel-tracking.top>
+Received: from dhl-parcel-tracking.top (unknown [91.215.85.40])
+	by mx.veridianlabs.com with ESMTP id 4Ws3; Thu, 19 Nov 2026 12:05:51 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=dhl-parcel-tracking.top;
+	dkim=none;
+	dmarc=none header.from=dhl-parcel-tracking.top
+From: "DHL Express" <noreply@dhl-parcel-tracking.top>
+To: priya.sharma@veridianlabs.com
+Subject: DHL: Your parcel is on hold - delivery attempt failed
+Date: Thu, 19 Nov 2026 12:05:47 +0530
+Message-ID: <email08.84928912@dhl-parcel-tracking.top>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We attempted to deliver your parcel <b>JD0146000048831</b> today but no one was available.</p>
+<p>Your parcel will be returned to sender within 24 hours unless you reschedule.
+Download and print your shipping label and present it at the nearest DHL point.</p>
+<p><a href="http://dhl-parcel-tracking.top/labels/DHL_Label_JD0146.zip">Download shipping label</a></p>
+<p>DHL Express Customer Service</p>
+</body></html>

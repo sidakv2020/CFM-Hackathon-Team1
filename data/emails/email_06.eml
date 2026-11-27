@@ -1,0 +1,37 @@
+Return-Path: <accounts@globex-supplies.co>
+Received: from smtp.globex-supplies.co (unknown [103.151.12.9])
+	by mx.veridianlabs.com with ESMTP id 5Tr2; Wed, 18 Nov 2026 14:31:17 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=softfail smtp.mailfrom=globex-supplies.co;
+	dkim=none;
+	dmarc=none header.from=globex-supplies.co
+From: "Globex Accounts Receivable" <accounts@globex-supplies.co>
+Reply-To: globex.payments@outlook.com
+To: ap@veridianlabs.com
+Subject: RE: Outstanding invoice INV-88213 - second reminder
+Date: Wed, 18 Nov 2026 14:31:12 +0530
+Message-ID: <email06.5716583@globex-supplies.co>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="==b0undary=="
+
+--==b0undary==
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+This is our second reminder regarding the outstanding invoice INV-88213.
+Please open the attached invoice and click "Enable Content" to view the
+full payment breakdown, then process a payment today to avoid a late penalty.
+
+Note: we have moved to a new bank account, details are inside the document.
+
+Best regards,
+Accounts Receivable
+Globex Supplies
+
+--==b0undary==
+Content-Type: application/vnd.ms-word.document.macroEnabled.12
+Content-Disposition: attachment; filename="INV-88213.docm"
+
+
+--==b0undary==--

@@ -1,0 +1,23 @@
+Return-Path: <bounce@paypa1-security.com>
+Received: from mail.paypa1-security.com (unknown [45.133.1.88])
+	by mx.veridianlabs.com with ESMTP id 7Hq2; Mon, 16 Nov 2026 08:12:44 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=paypa1-security.com;
+	dkim=none;
+	dmarc=none header.from=paypa1-security.com
+From: "PayPal Service" <service@paypa1-security.com>
+To: priya.sharma@veridianlabs.com
+Subject: Your account has been limited - action required
+Date: Mon, 16 Nov 2026 08:12:40 +0530
+Message-ID: <20261116081240.4471@paypa1-security.com>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We noticed unusual activity on your PayPal account. As a precaution your account
+access will be locked until you verify your identity.</p>
+<p>Please complete the verification within 24 hours to avoid permanent suspension.</p>
+<p><a href="http://paypal.com.account-verify.ru/webscr/login.php?cmd=_verify">https://www.paypal.com/myaccount/verify</a></p>
+<p>Thank you,<br>PayPal Account Review Team</p>
+</body></html>

@@ -1,0 +1,27 @@
+Return-Path: <info@fedex-notify.xyz>
+Received: from fedex-notify.xyz (unknown [188.119.66.12])
+	by mx.veridianlabs.com with ESMTP id 7Gh1; Sun, 22 Nov 2026 08:03:33 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=neutral smtp.mailfrom=fedex-notify.xyz;
+	dkim=none;
+	dmarc=none header.from=fedex-notify.xyz
+From: "FedEx Billing" <info@fedex-notify.xyz>
+To: ap@veridianlabs.com
+Subject: Customs duty unpaid - shipment 7781 4402 9913
+Date: Sun, 22 Nov 2026 08:03:30 +0530
+Message-ID: <email13.92899094@fedex-notify.xyz>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Dear Client,
+
+Your international shipment is held at customs because the import duty is unpaid.
+The invoice and order details are attached as a protected archive.
+
+Archive password: 7781
+
+Please pay immediately to avoid return of the shipment and a storage penalty.
+
+FedEx International Billing
+
+[Attachment: Order_Details_7781.zip (application/zip)]

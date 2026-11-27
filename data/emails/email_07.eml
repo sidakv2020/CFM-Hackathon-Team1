@@ -1,0 +1,29 @@
+Return-Path: <bounce-mc.us21_8812.4471-priya.sharma=veridianlabs.com@mail112.atl21.mcsv.net>
+Received: from mail112.atl21.mcsv.net (mail112.atl21.mcsv.net [198.2.137.112])
+	by mx.veridianlabs.com with ESMTPS id 8Yu6; Thu, 19 Nov 2026 06:30:44 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=mail112.atl21.mcsv.net;
+	dkim=pass header.d=hackerdigest.io;
+	dmarc=pass header.from=hackerdigest.io
+From: The Hacker Digest <newsletter@hackerdigest.io>
+To: priya.sharma@veridianlabs.com
+Subject: This week: memory-safe firmware, a new YARA release and CTF results
+Date: Thu, 19 Nov 2026 06:30:40 +0530
+Message-ID: <email07.22070153@hackerdigest.io>
+List-Unsubscribe: <https://hackerdigest.us21.list-manage.com/unsubscribe?u=4471&id=8812>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<h2>The Hacker Digest - Issue 212</h2>
+<p>Hi Priya, here is your weekly round-up.</p>
+<p><b>Memory-safe firmware goes mainstream.</b> Three vendors announced Rust-based
+bootloaders this week.
+<a href="https://hackerdigest.us21.list-manage.com/track/click?u=4471&id=a1">Read the full story</a></p>
+<p><b>YARA 4.6 released</b> with faster module loading.
+<a href="https://hackerdigest.us21.list-manage.com/track/click?u=4471&id=a2">Release notes</a></p>
+<p><b>CTF results:</b> congratulations to all 412 teams who took part.
+<a href="https://hackerdigest.us21.list-manage.com/track/click?u=4471&id=a3">Scoreboard</a></p>
+<p>You are receiving this because you subscribed at hackerdigest.io.
+<a href="https://hackerdigest.us21.list-manage.com/unsubscribe?u=4471&id=8812">Unsubscribe</a></p>
+</body></html>

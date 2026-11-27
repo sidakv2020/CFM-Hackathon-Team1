@@ -1,0 +1,29 @@
+Return-Path: <it-services@veridianlabs.com>
+Received: from exch01.corp.veridianlabs.com (exch01.corp.veridianlabs.com [10.10.1.15])
+	by mx.veridianlabs.com with ESMTPS id 2Qw8; Wed, 18 Nov 2026 09:00:03 +0530
+Authentication-Results: mx.veridianlabs.com;
+	spf=pass smtp.mailfrom=veridianlabs.com;
+	dkim=pass header.d=veridianlabs.com;
+	dmarc=pass header.from=veridianlabs.com
+From: IT Services <it-services@veridianlabs.com>
+To: all-staff@veridianlabs.com
+Subject: Urgent: planned VPN maintenance tonight 22:00-23:30
+Date: Wed, 18 Nov 2026 09:00:00 +0530
+Message-ID: <email05.56420881@veridianlabs.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hello everyone,
+
+The corporate VPN will be unavailable tonight between 22:00 and 23:30 IST
+while we apply security updates to the gateways.
+
+Please save your work and disconnect before 22:00. No action is needed after
+the maintenance; your existing VPN profile will keep working.
+
+Live status during the window: https://status.veridianlabs.com/vpn
+
+Questions? Raise a ticket on the IT portal or call extension 4400.
+
+Regards,
+IT Services, Veridian Labs
